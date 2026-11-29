@@ -18,6 +18,8 @@ python reference/search.py evaluate --config run_demo/config.json --model run_de
 
 ## 准备新处方的输入
 
+已有 Zemax 零扰动指纹和各自由度正负端点时，运行 `python reference/build_model.py data/endpoints.json data/model.npz` 即可生成模型和逐列审计记录。端点单位、同场同瞳要求、波长色散及复位核验见[采集说明](ACQUISITION.md)。
+
 以 `demo_inputs.py` 生成的 JSON 为字段模板。模型 NPZ 只含下表五个键。设 F 为场点数、D 为全部自由度数。
 
 | 键 | 形状 | 定义和单位 |
