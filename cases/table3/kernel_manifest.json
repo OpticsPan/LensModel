@@ -1,0 +1,19 @@
+{
+  "version": "v1",
+  "algorithm": "SHA256",
+  "path_base": "same directory as kernel_manifest.json",
+  "files": {
+    "benchmark_kernel.py": "97afd0fdd4e9d19b5c3e5bb8723a2cf13e3b1d45a76e5995b9a6085b3ad9af64",
+    "kernel_inputs/drift_config.json": "174b346e47556c7380cbe084cbdf97586937751ea874c55caeec68e8a56551ef",
+    "kernel_inputs/effective_pupil_masks.npz": "9cb84a3a7db568e9ec697f663ace101f73649af453b4f86862c3cda904c3e4f7",
+    "kernel_inputs/pupil_factors.npz": "24934c697beba65666af5a7ed2198e42530eb1d223bdc5099b5986ea505e52f5",
+    "kernel_inputs/reference_64.npz": "e5beb33d9244c2c5f3947a6bdb113184db39fd8c0b523c1764b2375410dddba0",
+    "kernel_inputs/s37.npz": "1ebbc94d73ccc4c43b0bcfd2a7771b901428dc6c596f714b07b649678a38449a",
+    "kernel_inputs/s37_validation.json": "f8498201c5ef18eecb395c98448885a20f14108ce92588be759d1e4f40c8b7fe",
+    "kernel_inputs/selection_config.json": "7e4149989a96bf63f0bca3e47e318076a9e38f524a70781ee2c5f43d38d59f2c"
+  },
+  "python": "3.11.7",
+  "numpy": "1.26.4",
+  "scipy": "1.11.4",
+  "kernel_contract": "Self-contained numerical evaluator, includes authoritative Z1-Z37 sensitivity and design coefficients, effective pupil factors and masks, rank, hard travels, holdout wavefront grading and conditional online drift."
+}

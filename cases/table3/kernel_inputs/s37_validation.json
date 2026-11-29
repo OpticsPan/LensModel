@@ -1,0 +1,45 @@
+{
+  "check_max_abs_wave_per_column_unit": {
+    "Z1_Z25_quadrant": 0.0,
+    "Z26_Z37_mirror_check": 4.582658213190052e-09
+  },
+  "source_model_sha256": "1eac600fac56613f687a403c83e95ce6db300843060b5bbc145b9fc9515024cb",
+  "traced_quadrant_fields": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+  ],
+  "validation_fields": [
+    1,
+    5,
+    13,
+    66
+  ],
+  "fingerprint": "Independent 91-field 64x64 native S52 reference",
+  "source_low_terms": "Native Table 3 91-field Fringe Z1-Z25 sensitivity export"
+}

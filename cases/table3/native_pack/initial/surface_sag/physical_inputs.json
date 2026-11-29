@@ -1,0 +1,23 @@
+{
+  "assembly_sigma": {
+    "shift_um": 0.5,
+    "tilt_urad": 0.5
+  },
+  "field_grid": [
+    13,
+    7
+  ],
+  "pupil": 64,
+  "schema": 1,
+  "seed": 6788387,
+  "source_sha256": {
+    "US6788387_Table3_M1652a.zos": "1eac600fac56613f687a403c83e95ce6db300843060b5bbc145b9fc9515024cb",
+    "dispersion.py": "dcbd1fddb963fb8527e37e7f681eb9d8255cee988f0da4b5bab9690d2ff4d50c",
+    "measure_mc.py": "41c1054206f26696b6ebcbe012218f7e9ae23318778d7c08391035aa179d4073",
+    "mechanics.py": "67eb0a04b0666b0c58922d52ce72f3631f7beb0ec0a213021059b4bcd3c7ff18",
+    "poses.py": "e6c7afffd2fc773b5a9984f789fc51569a3fd0df538df26ce64e883289e5ccf4",
+    "v5_zemax.py": "c0d73c0984bedaa722ac1c1e8a8b82f4d667d1580765d1d45ee958567343812e",
+    "zemax_sweep.py": "7dbfd4ec824455d5c26d17d214557f3844bc222fc21160785c86ac0c6f441540"
+  },
+  "surface": "standard_sag_3surfaces_E_rms_0.5nm_rng_column_3"
+}

@@ -1,0 +1,98 @@
+{
+  "frozen_sha256": "ee93200f3b226453ce32432b6ba40c406076c551b287b9b4b01223ec9599cd78",
+  "run_sha256": "81f42d2f1acca577b8cdd14e7398e6c9ea573db44ab22fa9ae663ce53ee22918",
+  "provenance": {
+    "freeze": "ee93200f3b226453ce32432b6ba40c406076c551b287b9b4b01223ec9599cd78",
+    "config": "7e4149989a96bf63f0bca3e47e318076a9e38f524a70781ee2c5f43d38d59f2c",
+    "physical_opd": "inputs_398327e5329ccd315fe4",
+    "physical_sag": "inputs_536f51d3113ed17f03d4",
+    "native_check.py": "7c5cc2a752c7385376a18d7959876f7b3d91fc0f5526917981fe5383ff289d89",
+    "command_from_measurement.py": "5af6908ee4e338e0ef4993f3d459290a910917024aa4eb4f8cef6ab5a87b6817",
+    "selector.py": "65acc5b24c36d2771c8124ef01ef8fa7be0eb90e12958d88a727a8f9666171f6",
+    "four_gate_model.py": "d5cb55c593f0749a2eac07d8404a6cd49e5c789e6e3c203eb6b3eb5ba5734afc",
+    "s37.npz": "1ebbc94d73ccc4c43b0bcfd2a7771b901428dc6c596f714b07b649678a38449a"
+  },
+  "key": "z5-9-12-17_xy4-6-13-15",
+  "mechanical_plus_system_OPD": {
+    "ids": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008
+    ],
+    "n": 8,
+    "joint_pass": 8,
+    "one_sided_Wilson_95_lower": 0.747276402576237,
+    "original_joint_pass": 0,
+    "p95_nm": [
+      3.484154118257787,
+      14.020196160591162,
+      2.0654448555417066,
+      8.358908668989946
+    ],
+    "max_nm": [
+      3.608181441634828,
+      14.287164502912788,
+      2.081182754220118,
+      8.979751289557637
+    ],
+    "max_linear_native_absolute_gap_nm": [
+      0.0035236408147012455,
+      0.004959139744295626,
+      0.018168006066087372,
+      0.00567856563120106
+    ],
+    "max_actuator_fraction": 0.09005443715175004
+  },
+  "mechanical_plus_surface_sag": {
+    "ids": [
+      2001,
+      2002
+    ],
+    "n": 2,
+    "joint_pass": 2,
+    "one_sided_Wilson_95_lower": 0.4250306090063466,
+    "original_joint_pass": 0,
+    "p95_nm": [
+      2.5076130648133907,
+      12.50312184594393,
+      1.3942804606174362,
+      5.236070999351028
+    ],
+    "max_nm": [
+      2.548907606458251,
+      12.600875104021705,
+      1.3978799651578742,
+      5.242491641233156
+    ],
+    "max_linear_native_absolute_gap_nm": [
+      0.0014847398551498525,
+      0.0028249942049090038,
+      0.028930269226198124,
+      0.002303152586415891
+    ],
+    "max_actuator_fraction": 0.06512192122202054
+  },
+  "offline_z": [
+    5,
+    9,
+    12,
+    17
+  ],
+  "offline_xy": [
+    4,
+    6,
+    13,
+    15
+  ],
+  "online_z": [
+    5,
+    9,
+    12,
+    17
+  ]
+}

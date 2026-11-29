@@ -1,0 +1,16 @@
+{
+  "model": "US6788387 Table 3",
+  "units": "Limits are wafer-side nm. Translation commands are in um, angles in urad, wavelength commands in pm.",
+  "status": "Conditional engineering study. These limits, distributions and strokes are assumptions for comparison, not contractual limits.",
+  "limits_nm": {"NCE": 13.0, "IPD": 100.0, "RMS": 3.5, "AST": 65.0},
+  "target_yield": 0.95,
+  "assembly_sigma": {"shift_um": 0.5, "tilt_urad": 0.5},
+  "surface_equivalent_wave_rms": 0.004,
+  "absolute_strokes": {"RS_Z_um": 200.0, "lens_Z_um": 150.0, "lens_XY_radius_um": 100.0, "WS_Z_um": 100.0, "wavelength_pm": 100.0},
+  "surface_model": "Field-common system OPD proxy on Fringe Z10-Z25, independent Gaussian coefficients weighted for 0.004 wave expected quadratic amplitude at the nominal wavelength; not single-surface sag.",
+  "distortion_registration": "Permit wafer rigid X/Y/Rz registration only. Preserve all residual distortion including magnification.",
+  "axial_registration": "WS-Z follows common Z4_0 with bounded travel. No fitted wafer tilt is removed.",
+  "rms_definition": "Worst of 91 fields, centered Fringe Z5-Z37 on the effective pupil at the evaluation plane.",
+  "l1_rule": "Allowed in fixed, axial or lateral form under the same mount constraints as any other lens.",
+  "online_rule": "Select four lenses from the offline axial mounts, plus RS-Z and wavelength. WS-Z follows focus separately."
+}

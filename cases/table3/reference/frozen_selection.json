@@ -1,0 +1,47 @@
+{
+  "spec_nm": {
+    "NCE": 13.0,
+    "IPD": 100.0,
+    "RMS": 3.5,
+    "AST": 65.0
+  },
+  "input_sha256": {
+    "selection_config.json": "7e4149989a96bf63f0bca3e47e318076a9e38f524a70781ee2c5f43d38d59f2c",
+    "drift_config.json": "174b346e47556c7380cbe084cbdf97586937751ea874c55caeec68e8a56551ef",
+    "s37.npz": "1ebbc94d73ccc4c43b0bcfd2a7771b901428dc6c596f714b07b649678a38449a"
+  },
+  "required_lower_fraction": 0.95,
+  "review_eligible": true,
+  "winner": {
+    "key": "z5-9-12-17_xy4-6-13-15",
+    "frames": 8,
+    "z": [
+      5,
+      9,
+      12,
+      17
+    ],
+    "xy": [
+      4,
+      6,
+      13,
+      15
+    ],
+    "z4": [
+      5,
+      9,
+      12,
+      17
+    ],
+    "n": 500,
+    "offline_pass": 500,
+    "offline_and_online_pass": 500,
+    "chain_L95": 0.994618035370158,
+    "conditional_L95": 0.994618035370158,
+    "ratio_p95": 0.65683353810689,
+    "stroke_ratio_p95": 0.18209966369555042
+  },
+  "selection_rule": "One-sided 95% Wilson minima for chain and online conditional yield. Prefer fewer mounts, higher chain yield, lower worst normalized metric P95 and less absolute travel.",
+  "review_n_architectures": 44,
+  "review_n_eligible": 22
+}

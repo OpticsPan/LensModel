@@ -1,0 +1,31 @@
+{
+  "ids": {
+    "shape": [
+      500
+    ],
+    "sha256": "c131f139afce8c5dd808bbec877e8a3b72123da44e48008ab0f4e54b06be511c"
+  },
+  "mechanical": {
+    "shape": [
+      500,
+      27,
+      5
+    ],
+    "sha256": "675fb24faef0d8e7bb0cee5e83ec44b3c802e5a03f5b35aa7106d352e92aa47f"
+  },
+  "surface_proxy_opd_nm": {
+    "shape": [
+      500,
+      37
+    ],
+    "sha256": "116729913d4a681320714c8a90cd0825d975d4e00cf09031b495a7d5e844aceb"
+  },
+  "drift_wave": {
+    "shape": [
+      500,
+      91,
+      37
+    ],
+    "sha256": "0c45d527fb5ca5e27a676fcf6f76a9a9f0fdbf2d1d725edb607264692f5f0ba2"
+  }
+}

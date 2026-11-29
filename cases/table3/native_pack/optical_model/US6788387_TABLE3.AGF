@@ -1,0 +1,17 @@
+CC US 6,788,387 B2 Table 3 fixed-index catalog
+CC Single-wavelength reproduction catalog for 248.338 nm.
+CC Formula 2 with C1=0 gives a wavelength-independent index over the LD range.
+NM US6788_SIO2 2 1 1.50839641 40 0 0 0
+GC SIO2 fixed to patent Table 3 refractive index at 248.338 nm
+ED 0 0 0 0 0 0
+CD 1.275259729701E+00 0 0 0 0 0 0 0 0 0
+TD 0 0 0 0 0 0 20
+OD -1 -1 -1 -1 -1 -1
+LD 2.40000000E-001 2.60000000E-001
+NM US6788_L710 2 0 0.99998200 1000 0 0 0
+GC L710 air at 950 mbar, fixed to patent Table 3 relative index
+ED 0 0 0 0 0 0
+CD -3.599967599988E-05 0 0 0 0 0 0 0 0 0
+TD 0 0 0 0 0 0 20
+OD -1 -1 -1 -1 -1 -1
+LD 2.40000000E-001 2.60000000E-001
