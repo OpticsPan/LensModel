@@ -1,0 +1,15 @@
+{
+  "assumption": "Conditional independent Gaussian amplitudes superposed on the paired offline fingerprint. No measured online time histories are available.",
+  "seed": 20281129,
+  "field_units": "x = wafer X / 13 mm, y = wafer Y / 13 mm, r2 = x*x+y*y",
+  "sigma": {
+    "common_focus_nm": 120.0,
+    "radial_field_curvature_edge_nm": 25.0,
+    "linear_magnification_edge_displacement_nm": 25.0,
+    "cubic_distortion_edge_displacement_nm": 6.0,
+    "z5_astigmatism_coefficient_opd_nm": 2.8,
+    "z7_coma_coefficient_opd_nm": 2.5,
+    "z9_center_coefficient_opd_nm": 3.0
+  },
+  "mode_detail": "Z4 has constant and r2 terms. Z2/Z3 have (x,y) and r2*(x,y) terms. Z5/Z6 share (x*x-y*y,2*x*y); Z7/Z8 share (x,y); Z9 has amplitude scaled by 1+0.15*r2 and Z16 has 0.25 of the same amplitude. These are correlated field patterns, not physical thermo-optic ray traces."
+}

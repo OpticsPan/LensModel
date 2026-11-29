@@ -1,0 +1,8 @@
+{
+  "legal_pairs": 302529,
+  "XY_groups": 949,
+  "Z_groups": 1462,
+  "groups_with_any_feasible_match": 949,
+  "directly_checked": 1165,
+  "total_search_is_exhaustive": false
+}

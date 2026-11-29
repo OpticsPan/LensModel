@@ -1,0 +1,31 @@
+{
+  "environment": {"python": "3.11.7", "numpy": "1.26.4", "scipy": "1.11.4", "opticstudio": "2024 R1"},
+  "clean_output_selection": {
+    "initial_candidates": 1744,
+    "design_architectures": 74,
+    "rank_eligible_online_quartets_across_designs": 882,
+    "review_architectures": 44,
+    "all_44_keys_and_joint_counts_match_reference": true,
+    "max_abs_review_eta_p95_difference": 0.0,
+    "winner": {"offline_z":[5,9,12,17],"offline_xy":[4,6,13,15],"online_z":[5,9,12,17]}
+  },
+  "independent_confirmation": {
+    "ids": [8001,8500],
+    "generated_panel_file_sha256_on_reference_environment": "582736da9b56d4fafc9a75f4590e090c335d1d4143b1143cc70d63ce521b3d88",
+    "offline_pass":500,
+    "after_drift_before_online_pass":130,
+    "chain_pass":500,
+    "four_stages_all_gate_p95_match":true
+  },
+  "archived_native_replay": {"system_opd":[8,8],"actual_surface_sag":[2,2]},
+  "additional_independent_fresh_native_trace": {
+    "sample": "S2001",
+    "errors": "mechanical assembly plus actual sag of three surfaces",
+    "fields": 91,
+    "fringe_terms": 37,
+    "compared_to": "frozen post-compensation native measurements",
+    "max_abs_wavefront_coefficient_difference_waves": 4.637369382338237e-10,
+    "max_abs_effective_pupil_rms_difference_nm": 1.590037279619594e-8,
+    "max_abs_difference_in_valid_pupil_count": 0
+  }
+}
