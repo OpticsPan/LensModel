@@ -11,7 +11,8 @@ HERE=Path(__file__).resolve().parent
 GENERATED=Path(os.environ.get('TABLE3_RUN_DIR',str(HERE/'run'))).resolve()
 LOCK=GENERATED/'benchmark_lock.json'
 CASES=GENERATED/'cases_500.npz'
-PROTOCOL=HERE/'protocol.json'
+# Historical v1 includes a synthetic drift panel. Keep its byte-identical inputs addressable.
+PROTOCOL=HERE/'v1/protocol.json'
 
 
 def sha(path):
@@ -25,6 +26,8 @@ def stamp(entries):
 
 
 def hashed_input(name):
+    if name in ('protocol.json', 'evaluate_frames.py'):
+        return HERE/'v1'/name
     return CASES if name=='cases_500.npz' else HERE/name
 
 
@@ -65,7 +68,7 @@ def main():
     with temp.open('wb') as f:
         np.savez_compressed(f,ids=ids,mechanical=poses,surface_proxy_opd_nm=figure,initial_wave=ini,drift_wave=drift)
     temp.replace(CASES)
-    paths=[PROTOCOL,CASES,HERE/'kernel_manifest.json',HERE/'benchmark_kernel.py',HERE/'native_benchmark.py',HERE/'evaluate_frames.py']
+    paths=[PROTOCOL,CASES,HERE/'kernel_manifest.json',HERE/'benchmark_kernel.py',HERE/'native_benchmark.py',hashed_input('evaluate_frames.py')]
     paths.append(HERE/'native_manifest.json')
     entries={p.name:sha(p) for p in paths}
     entries['reference/panel_digests.json']=sha(HERE/'reference/panel_digests.json')

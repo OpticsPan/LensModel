@@ -33,7 +33,6 @@ def pupil_factor(basis, weights):
 class Mount:
     z: tuple
     xy: tuple
-    online_z: tuple
 
 
 class Model:
@@ -46,6 +45,11 @@ class Model:
 
     def __init__(self, cfg, S, fingerprint, field_xy_mm, dof_names, pupil_G):
         self.cfg = cfg
+        if cfg.get("evaluation_scope", "offline") != "offline":
+            raise ValueError("This controller evaluates manufacturing and assembly compensation offline")
+        self.xy_constraint = cfg.get("xy_constraint", "independent")
+        if self.xy_constraint not in ("independent", "elliptical"):
+            raise ValueError("Choose independent or elliptical X/Y travel")
         self.s, self.fp, self.xy, self.g = map(
             lambda a: np.asarray(a, float), (S, fingerprint, field_xy_mm, pupil_G))
         self.labels = list(map(str, dof_names))
@@ -132,7 +136,8 @@ class Model:
         names = [self.mandatory[0], *(self.lenses[i]["z"] for i in z)]
         disks = []
         for i in xy:
-            disks.append((len(names),len(names)+1))
+            if self.xy_constraint == "elliptical":
+                disks.append((len(names),len(names)+1))
             names.extend([self.lenses[i]["x"], self.lenses[i]["y"]])
         names.extend([self.mandatory[1], self.mandatory[2]])
         return np.array([self.col[n] for n in names], int), disks
@@ -166,14 +171,13 @@ class Model:
                          np.linalg.norm(w[:,:,0],axis=1).max(),abs(a).max()])*(1+.001*lambda_pm/self.lambda0)
 
     def lower_bounds(self):
-        return (max(self.cfg["online_z_count"],len(self.lm["z"])-2,0),
+        return (max(len(self.lm["z"])-2,0),
                 max(len(self.lm["x"]),len(self.lm["y"])))
 
     def validate_mount(self, mount):
-        if (not self.feasible(mount.z,mount.xy) or len(set(mount.online_z))!=self.cfg["online_z_count"]
-                or len(mount.online_z)!=len(set(mount.online_z)) or not set(mount.online_z)<=set(mount.z)):
+        if not self.feasible(mount.z,mount.xy):
             raise ValueError("Invalid mount configuration")
-        for channel, ids in (("z",mount.z),("x",mount.xy),("y",mount.xy),("z",mount.online_z)):
+        for channel, ids in (("z",mount.z),("x",mount.xy),("y",mount.xy)):
             if self.controllability(channel,ids)[0] != len(self.lm[channel]):
                 raise ValueError(f"Rank-deficient {channel} calibration on {ids}")
 

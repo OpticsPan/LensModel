@@ -1,13 +1,6 @@
 {
-  "id": "Table3-KrF-91F-MC-v1",
-  "scope": "Compare already selected mounts with the same controller and optical scenario, independently of their selection algorithm.",
-  "model": "US6788387 Table 3, 248.338 nm, NA 0.80, 26 x 6 mm, 13 x 7 wafer fields, S52",
-  "sampling": {"independent_assembly_ids": [8001,8500], "one_drift_per_assembly": true, "native_system_OPD_ids": [2001,2002,2003,2004,2005,2006,2007,2008], "native_surface_sag_ids": [2001,2002]},
-  "gates_nm": {"NCE":13.0,"IPD":100.0,"RMS":3.5,"AST":65.0},
-  "decision": "All four physical limits are inclusive. Joint chain yield requires offline delivery AND successful online delivery and focus tracking. Require at least 95% for the one-sided 95% Wilson lower bound of both chain yield and conditional online yield.",
-  "native_checks": "On the same independent blind samples, record offline native pass counts and extrema (8 assembly + system OPD cases and 2 separate physical surface sag stress cases). Flag any native failure separately. These two groups are not pooled with the 500 linear draws or one another.",
-  "solver": "Common offline bounded ridge least squares with minimax rescue for failures. All chosen XY pairs have circular bounds. All chosen Z, RS-Z, WS-Z and wavelength axes have absolute bounds. Online freezes the other mounts and uses only the supplied four Z mounts, RS-Z, wavelength and a separate physical WS-Z focus servo.",
-  "report": "Baseline, as-built, after drift before online control, and final. Record pass probabilities and their numerators and denominators, one-sided 95% Wilson bounds, field worst-case gate distributions, saturation and sample-by-sample paired commands. Two candidates must use the same protocol and frozen sample library for paired comparisons.",
-  "calibration": "In this protocol, six independent axial modes, three X modes and three Y modes must be controllable. The four supplied online Z frames plus RS-Z and wavelength must also have axial rank six.",
-  "version_policy": "The sample IDs, tolerances, drift, optics, solver, delivery limits and focus or registration permissions are fixed. Publish a new protocol version for a change. For repeated optimizer development on this benchmark, use a newly held-out panel for unbiased final performance claims."
+  "active_protocol": "offline_v2/protocol.json",
+  "scope": "Offline compensation of manufacturing and assembly errors",
+  "historical_protocol": "v1/protocol.json",
+  "online_status": "deferred_until_objective_thermal_aberration_data_are_available"
 }
