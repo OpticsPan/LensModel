@@ -1,0 +1,20 @@
+{
+  "id": "Table3-KrF-91F-offline-v2",
+  "scope": "Offline compensation of manufacturing and assembly errors, on the fixed v1 manufacturing sample set.",
+  "input_status": "Study assumptions. Neither actuator travel nor optical acceptance limits are certified hardware specifications.",
+  "sample_id_range": [8001, 8500],
+  "optics": {"wavelength_nm": 248.338, "wafer_na": 0.8, "fields": 91, "fringe_terms": 37},
+  "assembly_sigma": {"shift_um": 0.5, "tilt_urad": 0.5},
+  "surface_proxy": {"kind": "field-common system OPD on Fringe Z10-Z25", "rms_wave": 0.004},
+  "selected_lenses": {"z": [5, 9, 12, 17], "xy": [4, 6, 13, 15]},
+  "independent_absolute_limits": {
+    "RS_Z_um": 200.0, "lens_Z_um": 50.0, "lens_X_um": 50.0, "lens_Y_um": 50.0,
+    "WS_Z_um": 100.0, "wavelength_pm": 20.0
+  },
+  "xy_geometry": "independent_axis_box",
+  "xy_endpoint": "At (X,Y)=(50,50) um, each lateral axis is at its own limit.",
+  "wavelength_reference": "Signed centre-wavelength setpoint offset from 248.338 nm.",
+  "gates_nm": {"NCE": 13.0, "IPD": 100.0, "RMS": 3.5, "AST": 65.0},
+  "decision": {"minimum_one_sided_95pct_Wilson_lower": 0.95, "criterion": "All four physical IQ gates simultaneously, with physically bounded offline commands."},
+  "online": {"status": "deferred", "required_input": "Thermal-aberration field data for this objective under specified exposure conditions."}
+}

@@ -13,12 +13,14 @@ def generate(out):
     col={n:i for i,n in enumerate(names)}
     lenses={f"L{i}":{a:f"L{i}-{a.upper()}" for a in ("x","y","z")} for i in range(1,5)}
     limits={n:(2. if n=="lambda" else 4.) for n in names}
-    cfg=dict(wavelength_nm=248.338,image_NA=.8,
+    cfg=dict(evaluation_scope="offline",xy_constraint="independent",
+        limits_basis="Synthetic software fixture; physical capacities are unverified.",
+        wavelength_nm=248.338,image_NA=.8,
         signed_nm_per_wave=[-248.338/.8,-4*248.338/.8**2,4*248.338/.8**2],
         field_origin_mm=[0.,0.],field_scale_mm=[10.,3.],polynomial_degree=2,
         absolute_limits=limits,reticle_z="L0-Z",wafer_z="L5-Z",wavelength="lambda",
         lenses=lenses,candidate_z=list(lenses),candidate_xy=list(lenses),
-        forbidden_pairs=[[["L1","z"],["L2","xy"]]],online_z_count=1,
+        forbidden_pairs=[[["L1","z"],["L2","xy"]]],
         calibration_modes={"z":[[2,1,0],[4,2,0],[9,0,0]],"x":[[7,0,0]],"y":[[8,0,0]]},
         limits_nm={"NCE":4.,"IPD":15.,"RMS":2.5,"AST":9.},
         wafer_rigid_registration=True, target_yield=.65, rank_rtol=1e-8,
@@ -52,7 +54,7 @@ def generate(out):
              dof_names=np.array(names),pupil_G=np.tile(G,(nf,1,1)))
     (out/"config.json").write_text(json.dumps(cfg,indent=2),encoding="utf-8")
     for start,n,title in ((100,8,"design"),(500,9,"holdout")):
-        delta=[]; drift=[]
+        delta=[]
         for sample in range(start,start+n):
             rng=np.random.default_rng([94,sample])
             perturb=rng.normal(0,.55,len(names))
@@ -60,9 +62,8 @@ def generate(out):
             optic=s@perturb
             optic[:,11:17]+=rng.normal(0,.00035,6)
             delta.append(optic)
-            drift.append(s[:,:,[col["L2-Z"],col["L0-Z"],col["lambda"]]]@rng.normal(0,.3,3))
         np.savez(out/(title+".npz"),sample_ids=np.arange(start,start+n),
-                 manufacturing_delta_wave=delta,drift_wave=drift)
+                 manufacturing_delta_wave=delta)
 
 
 if __name__=="__main__":

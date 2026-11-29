@@ -24,5 +24,8 @@ jobs:
       - run: python reference/demo_inputs.py run_demo
       - run: python reference/search.py select --config run_demo/config.json --model run_demo/model.npz --panel run_demo/design.npz --out run_demo/selection
       - run: python reference/search.py evaluate --config run_demo/config.json --model run_demo/model.npz --panel run_demo/holdout.npz --mount run_demo/selection/result.json --out run_demo/confirmation
-      - run: python cases/table3/run_case.py replay --out runs/table3-replay --linear-only
-      - run: python reference/check_reference.py cases/table3 --run runs/table3-replay
+      - run: python reference/check_offline.py run_demo
+      - run: python cases/table3/offline_v2/check_constraints.py
+      - run: python cases/table3/run_case.py replay --out runs/table3-offline-v2
+      - run: python reference/check_reference.py cases/table3 --run runs/table3-offline-v2
+      - run: python cases/table3/compare_designs.py cases/table3/offline_v2/baseline runs/table3-offline-v2

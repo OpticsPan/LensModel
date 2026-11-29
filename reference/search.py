@@ -2,7 +2,6 @@
 import argparse
 from dataclasses import asdict
 import hashlib
-from itertools import combinations
 import json
 from pathlib import Path
 from statistics import NormalDist
@@ -13,13 +12,13 @@ from optical_model import Controller, GATES, Model, Mount
 
 def load_panel(filename, model):
     with np.load(filename, allow_pickle=False) as data:
-        ids, initial, drift=(data[n] for n in ("sample_ids","manufacturing_delta_wave","drift_wave"))
+        ids = data["sample_ids"]
+        initial = data["manufacturing_delta_wave"]
     if (ids.ndim!=1 or not len(ids) or len(set(ids.tolist()))!=len(ids)
             or not np.issubdtype(ids.dtype,np.integer)
-            or initial.shape!=(len(ids),*model.fp.shape) or drift.shape!=initial.shape
-            or not np.isfinite(initial).all() or not np.isfinite(drift).all()):
+            or initial.shape!=(len(ids),*model.fp.shape) or not np.isfinite(initial).all()):
         raise ValueError("Invalid panel IDs or signed wavefront perturbations")
-    return ids,initial+model.fp,drift
+    return ids,initial+model.fp
 
 
 def lower95(k,n):
@@ -33,47 +32,40 @@ def lower95(k,n):
 def evaluate(model, mount, panel, save=None):
     model.validate_mount(mount)
     offline=Controller(model,mount.z,mount.xy)
-    online=Controller(model,mount.online_z,())
-    ids,initial,drift=panel
+    ids,initial=panel
     n=len(ids)
-    metrics=np.empty((n,4,4))
-    positions=np.empty((n,2,len(model.labels)))
-    focus=np.empty((n,2),bool)
+    metrics=np.empty((n,2,4))
+    positions=np.empty((n,len(model.labels)))
+    focus=np.empty(n,bool)
     converged=np.empty_like(focus)
+    zero=np.zeros(len(model.labels))
     for i in range(n):
-        zero=np.zeros(len(model.labels))
-        as_built,u,focus[i,0],converged[i,0]=offline.solve(initial[i],zero)
-        operating=as_built+drift[i]
-        final,end,focus[i,1],converged[i,1]=online.solve(operating,u)
-        positions[i]=[u,end]
-        metrics[i]=[model.metrics(initial[i]),model.metrics(as_built,u[model.lam]),
-                    model.metrics(operating,u[model.lam]),model.metrics(final,end[model.lam])]
-    offpass=np.all(metrics[:,1]<=model.limits,axis=1)&focus[:,0]
-    chain=offpass & np.all(metrics[:,3]<=model.limits,axis=1)&focus[:,1]
-    before_drift_control=offpass & np.all(metrics[:,2]<=model.limits,axis=1)
-    use=np.abs(positions[:,:,offline.cols]/offline.strokes)
+        as_built,positions[i],focus[i],converged[i]=offline.solve(initial[i],zero)
+        metrics[i]=[model.metrics(initial[i]),model.metrics(as_built,positions[i,model.lam])]
+    offpass=np.all(metrics[:,1]<=model.limits,axis=1)
+    use=np.abs(positions[:,offline.cols]/offline.strokes)
     for i,j in offline.disks:
-        use[:,:,i]=np.hypot(use[:,:,i],use[:,:,j])
-    stroke=use.max(axis=2)
+        use[:,i]=np.hypot(use[:,i],use[:,j])
+    stroke=use.max(axis=1)
     assert stroke.max()<=1+1e-8
     if save is not None:
         np.savez_compressed(save, sample_ids=ids, dof_names=np.array(model.labels), metrics_nm=metrics,
                             absolute_commands=positions, common_focus_reached=focus, solver_converged=converged,
-                            offline_pass=offpass, chain_pass=chain, peak_stroke_fraction=stroke)
-    a,b=int(offpass.sum()),int(chain.sum())
-    result=dict(mount=asdict(mount),frames=len(mount.z)+len(mount.xy),n=n,
-                offline_pass=a, drifted_uncorrected_pass=int(before_drift_control.sum()),
-                chain_pass=b, offline_lower95=lower95(a,n), online_given_offline_lower95=lower95(b,a),
-                chain_lower95=lower95(b,n), gates_nm=dict(zip(GATES,model.limits.tolist())),
-                phase_names=["initial","offline","drifted","online"],
+                            offline_pass=offpass, peak_stroke_fraction=stroke,
+                            phase_names=["initial","offline"],gate_names=GATES)
+    passed=int(offpass.sum())
+    result=dict(evaluation_scope="offline", online_status="deferred_pending_thermal_data",
+                mount=asdict(mount),frames=len(mount.z)+len(mount.xy),n=n,
+                offline_pass=passed, offline_lower95=lower95(passed,n),
+                gates_nm=dict(zip(GATES,model.limits.tolist())), phase_names=["initial","offline"],
                 phase_p95_nm=np.percentile(metrics,95,axis=0).tolist(),
-                final_worst_gate_fraction_p95=float(np.percentile((metrics[:,3]/model.limits).max(axis=1),95)),
-                stroke_fraction_p95=np.percentile(stroke,95,axis=0).tolist(),
-                focus_misses=(~focus).sum(axis=0).tolist(), solver_nonconvergences=(~converged).sum(axis=0).tolist())
+                final_worst_gate_fraction_p95=float(np.percentile((metrics[:,1]/model.limits).max(axis=1),95)),
+                stroke_fraction_p95=float(np.percentile(stroke,95)), focus_misses=int((~focus).sum()),
+                solver_nonconvergences=int((~converged).sum()))
     target=model.cfg["target_yield"]
     if not 0<target<=1:
         raise ValueError("Invalid target_yield")
-    result["qualified"]=min(result["chain_lower95"],result["online_given_offline_lower95"])>=target
+    result["qualified"]=result["offline_lower95"]>=target
     return result
 
 
@@ -128,15 +120,10 @@ def choose(model,panel):
             retained=eligible[:limit] if limit else eligible
             counts[f"{kz}Z+{kxy}XY"]={"joined":len(eligible),"screened":len(retained)}
             for _,__,z,xy in retained:
-                for active in combinations(z,model.cfg["online_z_count"]):
-                    if model.controllability("z",active)[0]!=len(model.lm["z"]):
-                        continue
-                    result=evaluate(model,Mount(z,xy,active),panel)
-                    level.append(result)
+                level.append(evaluate(model,Mount(z,xy),panel))
         def order(r):
-            return (not r["qualified"],-r["chain_pass"],-r["online_given_offline_lower95"],
-                    r["final_worst_gate_fraction_p95"],max(r["stroke_fraction_p95"]),r["frames"],
-                    r["mount"]["z"],r["mount"]["xy"],r["mount"]["online_z"])
+            return (not r["qualified"],-r["offline_pass"],r["final_worst_gate_fraction_p95"],
+                    r["stroke_fraction_p95"],r["frames"],r["mount"]["z"],r["mount"]["xy"])
         if level:
             first=min(level,key=order)
             summaries.append({"frames":size,"architectures_scored":len(level),"best":first})
@@ -151,7 +138,7 @@ def choose(model,panel):
 
 
 def read_mount(raw):
-    return Mount(*(tuple(raw[k]) for k in ("z","xy","online_z")))
+    return Mount(tuple(raw["z"]),tuple(raw["xy"]))
 
 
 def sha(path):
