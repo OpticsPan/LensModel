@@ -30,3 +30,14 @@ python cases/table3/run_case.py replay --out runs/table3-offline-v2
 ```
 
 **在线热像差补偿留待取得这支物镜在曝光条件下的热致全场波前数据后开展。** 光源自身漂移由激光器稳波回路纠正，跟踪每台物镜离线确定的工作波长。旧版合成漂移试算保留在[历史版本说明](cases/table3/v1/README.md)。仓库维护与发布记录见[贡献约定](CONTRIBUTING.md)和[变更记录](CHANGELOG.md)。
+
+---
+
+## 成果归属区分（Codex vs Antigravity）
+
+本仓库并行收录两组独立完成的工程研究与验证成果，目录完全隔离、互不覆盖：
+
+| 归属方 | 目录入口 | 核心研究范围与亮点 |
+| :--- | :--- | :--- |
+| **Codex 成果** | `docs/` · `cases/table3/` · `reference/` | 上述既有主基准：冻结单一 `4Z+4XY`（`L5,L9,L12,L17` + `L4,L6,L13,L15`）在独立 `±50 µm / ±20 pm` 限位与 `13/100/3.5/65 nm` 红线下的 500 台可复现离线基准 |
+| **Antigravity 成果** | [antigravity/](antigravity/README.md) · [方法论](antigravity/METHODOLOGY.md) · [PDF 仿真报告](antigravity/Antigravity_SemiActive_Compensation_Limit_Report.pdf) | 物理约束下多规模 Semi-Active（7 组 `4Z+3XY` 至 `7Z+5XY`）对比选型、严苛双档红线（`5/40/5/25 nm` 与 `3/25/3.5/15 nm`）配对 MC 良率评估、**1D/2D 装调与面型补偿极限边界标定**（推荐冠军 `SA_5Z_5XY` 将 95% 装调容限提升至 `1.25 µm/µrad`，揭示 `2.06–2.23 nm` 刚体面型物理墙）及 Zemax ZOS-API 34 组近极限非线性闭环复核 |
